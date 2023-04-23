@@ -8,49 +8,14 @@
 
   <p align="center">
     A simple image and text vectorization service
-    <!-- <br />
-    <a href="https://github.com/othneildrew/Best-README-Template"><strong>Explore the docs »</strong></a> -->
-    <!-- <br /> -->
     <br />
-    <a href="https://github.com/othneildrew/Best-README-Template">View Demo</a>
-    ·
     <a href="https://github.com/othneildrew/Best-README-Template/issues">Report Bug</a>
     ·
     <a href="https://github.com/othneildrew/Best-README-Template/issues">Request Feature</a>
   </p>
 </div>
 
-<!-- TABLE OF CONTENTS -->
-<!-- <details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details> -->
-
-<!-- ABOUT THE PROJECT -->
-
 ## About The Project
-
-<!-- [![Product Name Screen Shot][product-screenshot]](https://example.com) -->
 
 This project converts images or texts into embeddings on the same space using the OpenAI CLIP model. This model is hosted using a FastAPI server.
 
@@ -58,7 +23,7 @@ This project converts images or texts into embeddings on the same space using th
 
 ## Getting Started
 
-### Installation
+### Run the server
 
 1. Install the PIP packages
    ```sh
@@ -66,31 +31,27 @@ This project converts images or texts into embeddings on the same space using th
    ```
 2. Run the server
    ```sh
-   npm install
+   uvicorn src.main:app --reload
    ```
 
-### Installation with Docker
+### Run the server with Docker
 
 1. Build docker image
 
    ```sh
-   npm install
+   docker build -t <name>/<image-name> .
    ```
 
 2. Run docker image
    ```sh
-   npm install
+   docker run -d -p <port>:<port> <name>/<image-name>
    ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- USAGE EXAMPLES -->
-
 ## Usage
 
-Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
-
-_For more examples, please refer to the [Documentation](https://example.com)_
+_Please refer to the [Swagger Documentation](https://localhost:8000/swagger) once the server is running_
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -98,13 +59,12 @@ _For more examples, please refer to the [Documentation](https://example.com)_
 
 ## Roadmap
 
-- [x] Add Changelog
-- [x] Add back to top links
-- [ ] Add Additional Templates w/ Examples
-- [ ] Add "components" document to easily copy & paste sections of the readme
-- [ ] Multi-language Support
-  - [ ] Chinese
-  - [ ] Spanish
+- [] Add Dockerfile
+- [] Add docker-compose
+- [] Add Swagger docs
+- [] Add license
+- [] Separate the presenters
+- [] Add sha for images
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -120,9 +80,9 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 
 ## Contact
 
-Your Name - [@your_twitter](https://twitter.com/your_username) - email@example.com
+<!-- Dumbintuition- [@your_twitter](https://twitter.com/KKogaa) - email@example.com -->
 
-Project Link: [https://github.com/your_username/repo_name](https://github.com/your_username/repo_name)
+Project Link: [https://github.com/KKogaa/vectorizeme](https://github.com/KKogaa/vectorizeme)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
