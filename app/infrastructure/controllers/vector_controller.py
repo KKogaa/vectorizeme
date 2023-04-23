@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from app.domain.models import Content
 from app.application.usecases import GetVectorUrl, GetVectorText
 from app.infrastructure.ml_models import Vectorizer
+from app.infrastructure.clients import ImageClient
 from app.infrastructure.controllers.presenters import (
     VectorizerPresenter,
 )
@@ -10,7 +11,7 @@ vectorizer_router = APIRouter()
 
 
 def setup_vector_url_usecase():
-    return GetVectorUrl(vectorizer=Vectorizer())
+    return GetVectorUrl(vectorizer=Vectorizer(), image_client=ImageClient())
 
 
 @vectorizer_router.get("/vectorize/image-url/", tags=["vectorize"])

@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 class VectorizerInterface(ABC):
     @abstractmethod
-    async def url_to_vector(self, url: str):
+    async def image_to_vector(self, image: any):
         raise NotImplementedError
 
     @abstractmethod

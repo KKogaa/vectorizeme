@@ -1,7 +1,6 @@
 from app.domain.ml_models import VectorizerInterface
 from PIL import Image
 from transformers import AutoProcessor, CLIPModel
-import requests
 from typing import List
 from fastapi import HTTPException
 
@@ -13,16 +12,9 @@ class Vectorizer(VectorizerInterface):
             "openai/clip-vit-base-patch32"
         )
 
-    def get_image(self, url: str) -> any:
+    async def image_to_vector(self, image: any) -> List[float]:
         try:
-            image = requests.get(url=url, stream=True).raw
-            return image
-        except Exception:
-            raise HTTPException(status_code=400, detail="Image not found")
-
-    async def url_to_vector(self, url: str) -> List[float]:
-        try:
-            image = Image.open(self.get_image(url=url))
+            image = Image.open(image)
             inputs = self.processor(
                 images=image, return_tensors="pt", padding=True
             )

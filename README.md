@@ -59,8 +59,6 @@ _Please refer to the [Swagger Documentation](https://localhost:8000/swagger) onc
 
 ## Roadmap
 
-- [] Add Dockerfile
-- [] Add docker-compose
 - [] Add Swagger docs
 - [] Add license
 - [] Separate the presenters
