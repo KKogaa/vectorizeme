@@ -61,7 +61,6 @@ _Please refer to the [Swagger Documentation](https://localhost:8000/swagger) onc
 
 - [] Add Swagger docs
 - [] Add license
-- [] Separate the presenters
 - [] Add sha for images
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

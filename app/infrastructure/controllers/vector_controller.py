@@ -7,6 +7,7 @@ from app.infrastructure.controllers.presenters import (
     UrlVectorizerPresenter,
     TextVectorizerPresenter,
 )
+from pydantic import constr
 
 vectorizer_router = APIRouter()
 
@@ -17,7 +18,7 @@ def setup_vector_url_usecase():
 
 @vectorizer_router.get("/vectorize/image-url/", tags=["vectorize"])
 async def get_vector_from_image_url(
-    url: str,
+    url: constr(regex=r"^(http|https)://.*\.(jpg|jpeg|png)$"),
     get_vector_url_usecase: GetVectorUrl = Depends(setup_vector_url_usecase),
 ):
     content: Content = await get_vector_url_usecase.execute(url=url)
