@@ -1,2 +1,2 @@
 run:
-	uvicorn src.main:app --reload
+	uvicorn app.main:app --reload
