@@ -1,0 +1,35 @@
+from fastapi import APIRouter, Depends
+from app.domain.models import Content
+from app.application.usecases import GetVectorUrl, GetVectorText
+from app.infrastructure.ml_models import Vectorizer
+from app.infrastructure.controllers.presenters import (
+    VectorizerPresenter,
+)
+
+vectorizer_router = APIRouter()
+
+
+def setup_vector_url_usecase():
+    return GetVectorUrl(vectorizer=Vectorizer())
+
+
+@vectorizer_router.get("/vectorize/image-url/", tags=["vectorize"])
+async def get_vector_from_image_url(
+    url: str,
+    get_vector_url_usecase: GetVectorUrl = Depends(setup_vector_url_usecase),
+):
+    content: Content = await get_vector_url_usecase.execute(url=url)
+    return VectorizerPresenter(content=content)
+
+
+def setup_vector_text_usecase():
+    return GetVectorText(vectorizer=Vectorizer())
+
+
+@vectorizer_router.get("/vectorize/text/", tags=["vectorize"])
+async def get_vector_from_text(
+    text: str,
+    get_vector_text_usecase: GetVectorText = Depends(setup_vector_text_usecase),
+):
+    content: Content = await get_vector_text_usecase.execute(text=text)
+    return VectorizerPresenter(content=content)
