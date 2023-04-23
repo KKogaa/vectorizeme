@@ -4,7 +4,8 @@ from app.application.usecases import GetVectorUrl, GetVectorText
 from app.infrastructure.ml_models import Vectorizer
 from app.infrastructure.clients import ImageClient
 from app.infrastructure.controllers.presenters import (
-    VectorizerPresenter,
+    UrlVectorizerPresenter,
+    TextVectorizerPresenter,
 )
 
 vectorizer_router = APIRouter()
@@ -20,7 +21,7 @@ async def get_vector_from_image_url(
     get_vector_url_usecase: GetVectorUrl = Depends(setup_vector_url_usecase),
 ):
     content: Content = await get_vector_url_usecase.execute(url=url)
-    return VectorizerPresenter(content=content)
+    return UrlVectorizerPresenter(content=content)
 
 
 def setup_vector_text_usecase():
@@ -33,4 +34,4 @@ async def get_vector_from_text(
     get_vector_text_usecase: GetVectorText = Depends(setup_vector_text_usecase),
 ):
     content: Content = await get_vector_text_usecase.execute(text=text)
-    return VectorizerPresenter(content=content)
+    return TextVectorizerPresenter(content=content)

@@ -1,1 +1,4 @@
-from .vectorizer_presenter import VectorizerPresenter
+from .vectorizer_presenter import (
+    TextVectorizerPresenter,
+    UrlVectorizerPresenter,
+)
